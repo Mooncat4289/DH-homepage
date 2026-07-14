@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>동행크리에이티브 | DHcreative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #12161d;
+    --ink-panel: #1a202a;
+    --paper: #ece6d8;
+    --paper-dim: #9aa0ab;
+    --gold: #c9973f;
+    --gold-dim: #8a6a2c;
+    --teal: #4f8c82;
+    --line: rgba(236,230,216,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Noto Sans KR', sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  .serif{font-family:'Noto Serif KR', serif;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:28px 6vw;
+    mix-blend-mode:normal;
+    background:linear-gradient(to bottom, rgba(18,22,29,0.85), transparent);
+  }
+  .brand{font-family:'Noto Serif KR', serif; font-weight:700; font-size:1.05rem; letter-spacing:0.02em;}
+  .brand span{color:var(--gold);}
+  nav ul{display:flex; gap:40px; list-style:none;}
+  nav ul li a{font-size:0.85rem; letter-spacing:0.04em; color:var(--paper-dim); transition:color .25s;}
+  nav ul li a:hover{color:var(--gold);}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 6vw;
+    overflow:hidden;
+  }
+  .hero-path{
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    stroke:var(--gold-dim); stroke-width:1.5; fill:none;
+    opacity:0.55;
+  }
+  .hero-path path{
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 2.6s ease-out forwards .3s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:22px;
+  }
+  h1.hero-title{
+    font-family:'Noto Serif KR', serif;
+    font-weight:700;
+    font-size:clamp(2.3rem, 5.6vw, 4.6rem);
+    line-height:1.28;
+    max-width:14ch;
+    color:var(--paper);
+  }
+  h1.hero-title em{ font-style:normal; color:var(--gold); }
+  .hero-sub{
+    margin-top:28px;
+    max-width:46ch;
+    font-size:1.05rem;
+    color:var(--paper-dim);
+  }
+  .hero-en{
+    margin-top:60px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--paper-dim);
+    letter-spacing:0.05em;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{
+    position:relative;
+    padding:140px 6vw;
+    border-top:1px solid var(--line);
+  }
+  .section-head{
+    display:flex; align-items:baseline; gap:18px;
+    margin-bottom:64px;
+  }
+  .section-num{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--gold-dim);
+    font-size:0.85rem;
+  }
+  .section-title{
+    font-family:'Noto Serif KR', serif;
+    font-weight:600;
+    font-size:clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:80px;
+    align-items:start;
+  }
+  .about-lead{
+    font-family:'Noto Serif KR', serif;
+    font-size:clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height:1.6;
+    color:var(--paper);
+  }
+  .about-lead .accent{ color:var(--gold); }
+  .about-detail{ color:var(--paper-dim); font-size:0.98rem; }
+  .about-detail p + p{ margin-top:18px; }
+
+  /* ---------- SERVICES : the shared path ---------- */
+  .path-wrap{
+    position:relative;
+  }
+  .path-line{
+    position:absolute;
+    left:19px; top:14px; bottom:14px;
+    width:1px;
+    background:linear-gradient(to bottom, var(--gold-dim), var(--teal));
+    opacity:0.5;
+  }
+  .service-row{
+    position:relative;
+    display:grid;
+    grid-template-columns: 40px 1fr;
+    gap:36px;
+    padding:38px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .service-row:last-child{ border-bottom:none; }
+  .service-dot{
+    width:12px; height:12px; border-radius:50%;
+    background:var(--gold);
+    margin-top:6px;
+    position:relative; left:14px;
+    box-shadow:0 0 0 6px var(--ink);
+  }
+  .service-body h3{
+    font-family:'Noto Serif KR', serif;
+    font-weight:600;
+    font-size:1.35rem;
+    margin-bottom:10px;
+    color:var(--paper);
+  }
+  .service-body .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--teal);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:10px;
+  }
+  .service-body p{ color:var(--paper-dim); max-width:62ch; font-size:0.97rem; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:80px;
+  }
+  .contact-lead{
+    font-family:'Noto Serif KR', serif;
+    font-size:clamp(1.6rem, 3.2vw, 2.4rem);
+    line-height:1.4;
+  }
+  .contact-lead .accent{ color:var(--gold); }
+  .contact-email{
+    display:inline-block;
+    margin-top:36px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:1.05rem;
+    color:var(--paper);
+    border-bottom:1px solid var(--gold-dim);
+    padding-bottom:6px;
+    transition:color .25s, border-color .25s;
+  }
+  .contact-email:hover{ color:var(--gold); border-color:var(--gold); }
+
+  .info-card{
+    background:var(--ink-panel);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:36px;
+  }
+  .info-row{ margin-bottom:22px; }
+  .info-row:last-child{ margin-bottom:0; }
+  .info-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:6px;
+  }
+  .info-value{ color:var(--paper); font-size:0.95rem; }
+  .info-value.en{ color:var(--paper-dim); font-size:0.85rem; margin-top:4px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:34px 6vw;
+    border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--paper-dim);
+  }
+
+  @media (max-width: 860px){
+    nav ul{ display:none; }
+    .about-grid, .contact-grid{ grid-template-columns:1fr; gap:48px; }
+    section{ padding:100px 6vw; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-path path{ animation:none; stroke-dashoffset:0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">동행<span>크리에이티브</span></div>
+  <ul>
+    <li><a href="#about">회사소개</a></li>
+    <li><a href="#services">사업영역</a></li>
+    <li><a href="#contact">연락처</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <svg class="hero-path" viewBox="0 0 1000 700" preserveAspectRatio="none">
+    <path d="M -50 600 C 150 500, 250 650, 420 520 S 700 300, 650 180 S 900 40, 1050 90" />
+  </svg>
+  <div class="eyebrow">DHCREATIVE &mdash; SINCE THE WALK BEGINS</div>
+  <h1 class="hero-title">브랜드와 기술이,<br><em>함께 걷는</em> 길을 만듭니다</h1>
+  <p class="hero-sub">동행크리에이티브는 광고기획, 전자상거래, 소프트웨어 개발을 하나의 흐름으로 연결해 브랜드가 다음 걸음을 내딛도록 함께합니다.</p>
+  <div class="hero-en">DHCREATIVE CO., LTD. &mdash; ADVERTISING · COMMERCE · SOFTWARE</div>
+</header>
+
+<section id="about">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <span class="section-title">회사소개</span>
+  </div>
+  <div class="about-grid">
+    <p class="about-lead">'동행(同行)'은 <span class="accent">함께 걷는다</span>는 뜻입니다.<br>
+    저희는 브랜드의 이야기를 기획하고, 그 이야기가 실제로 팔리는 구조를 만들고, 그 구조를 지탱하는 기술을 함께 만드는 파트너가 되고자 합니다.</p>
+    <div class="about-detail">
+      <p>동행크리에이티브주식회사는 소프트웨어와 광고, 커머스라는 서로 다른 영역을 한 팀 안에서 다룹니다. 캠페인 기획에서 끝나지 않고, 판매 채널 운영과 이를 뒷받침하는 시스템 구축까지 이어지는 것이 저희가 일하는 방식입니다.</p>
+      <p>규모가 작더라도 방향이 분명한 브랜드와 오래 함께 걷는 것을 지향합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <span class="section-title">사업영역</span>
+  </div>
+  <div class="path-wrap">
+    <div class="path-line"></div>
+
+    <div class="service-row">
+      <div class="service-dot"></div>
+      <div class="service-body">
+        <span class="tag">Software</span>
+        <h3>소프트웨어 개발 및 공급업</h3>
+        <p>브랜드와 커머스를 지탱하는 웹사이트, 내부 도구, 자동화 시스템을 직접 설계하고 개발해 안정적으로 운영될 수 있도록 공급합니다.</p>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-dot"></div>
+      <div class="service-body">
+        <span class="tag">Advertising</span>
+        <h3>광고기획 및 대행업</h3>
+        <p>브랜드 전략 수립부터 캠페인 기획, 콘텐츠 제작과 매체 운영까지&mdash; 브랜드가 어떤 이야기를 어떻게 전달할지 처음부터 함께 설계합니다.</p>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-dot"></div>
+      <div class="service-body">
+        <span class="tag">Commerce</span>
+        <h3>전자상거래</h3>
+        <p>기획된 브랜드가 실제 매출로 이어지도록 온라인 판매 채널 구축과 운영을 지원합니다. 상품 기획부터 채널 관리, 운영 최적화까지 다룹니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <span class="section-title">연락처</span>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-lead">함께 걸어갈 준비가<br>되셨다면, <span class="accent">메일 주세요.</span></p>
+      <a class="contact-email" href="mailto:info@dhcreative.co.kr">info@dhcreative.co.kr</a>
+    </div>
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-label">Company</div>
+        <div class="info-value">동행크리에이티브주식회사</div>
+        <div class="info-value en">DHcreative Co., Ltd.</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Address</div>
+        <div class="info-value">서울특별시 용산구 청파로20길 34, 21동 1층 173호<br>(한강로2가, 선인상가)</div>
+        <div class="info-value en">34 Cheongpa-ro 20-gil, Yongsan-gu, Seoul,<br>Republic of Korea</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Email</div>
+        <div class="info-value">info@dhcreative.co.kr</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 DHcreative Co., Ltd.</span>
+  <span>동행크리에이티브주식회사 &middot; 서울특별시 용산구 청파로20길 34</span>
+</footer>
+
+</body>
+</html>
